@@ -36,10 +36,28 @@ export default function BookingForm({ availableTimes, dispatch, submitForm }) {
 
   },[dateErr, numErr]);
 
+  useEffect(() => {
+    setTime((previousTime) => {
+      if (availableTimes.includes(previousTime)) {
+        return previousTime;
+      }
+
+      return availableTimes[0] ?? "";
+    });
+  }, [availableTimes]);
+
 
   const validateNumOfGuests = (num) => {
-    if( 0 >= Number(num) || 10 < Number(num)) return setNumErr(true)
-    setNumErr(false)
+    const value = Number(num);
+
+    const isValid =
+      Number.isInteger(value) &&
+      value >= 1 &&
+      value <= 10;
+
+    setNumErr(!isValid);
+
+    return isValid;
   }
 
   const isValidDate = (date) => {
@@ -61,9 +79,9 @@ export default function BookingForm({ availableTimes, dispatch, submitForm }) {
       <div className="content-wrapper-booking">
         <div className="page">
           <h1 className="h1-booking-form">Book Now</h1>
-          <form className="booking-form" aria-label="Booking form">
+          <form className="booking-form" aria-label="Booking form" onSubmit={handleSubmit}>
             <label htmlFor="res-date">Choose date</label>
-              <input type="date" id="res-date" min={new Date().toLocaleDateString("sv-SE")} value={date} 
+              <input type="date" id="res-date" required min={today} value={date} 
               onChange={(e) => {
                 setDate(e.target.value)}}
               onBlur={() => isValidDate(date)}
@@ -76,7 +94,7 @@ export default function BookingForm({ availableTimes, dispatch, submitForm }) {
 
               </select>
               <label htmlFor="guests">Number of guests</label>
-              <input type="number" placeholder="1" min="1" max="10" id="guests" value={numOfGuests} 
+              <input type="number" id="guests" required placeholder="1" min="1" max="10" step="1" value={numOfGuests} 
                   onChange={(e) => {
                     setNumOfGuests(e.target.value);
                   }}
@@ -88,7 +106,7 @@ export default function BookingForm({ availableTimes, dispatch, submitForm }) {
                   <option>Birthday</option>
                   <option>Anniversary</option>
               </select>
-              <input type="submit" value="Make Your reservation"  aria-label="Make Your reservation submit " disabled={!validSubmit} onClick={handleSubmit}></input>
+              <input type="submit" value="Make Your reservation"  aria-label="Submit your reservation " disabled={!validSubmit} ></input>
           </form>
         </div>
       </div>

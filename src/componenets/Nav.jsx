@@ -9,7 +9,7 @@ export default function Nav( {ulStyle} ) {
           <li className="nav-items">
             <NavLink to="/" className={({ isActive }) =>
                         isActive ? "active-nav" : ""
-            }>
+            } aria-label="On Click" >
               Home
             </NavLink>
           </li>
@@ -18,7 +18,7 @@ export default function Nav( {ulStyle} ) {
           <li className="nav-items">
             <NavLink to="/booking" className={({ isActive }) =>
                         isActive ? "active-nav" : ""}
-            >
+            aria-label="On Click" >
               Reservations
             </NavLink>
           </li>
