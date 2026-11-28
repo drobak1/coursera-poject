@@ -4,20 +4,21 @@ import LandingPage from "./pages/LandingPage";
 import Header from "./componenets/Header";
 import Footer from "./componenets/Footer";
 import BookingPage from "./pages/BookingPage";
+import { fetchAPI, submitAPI } from "./api/fetchApi";
+import ConfirmedBooking from "./pages/ConfirmedBooking";
 
 function initializeTimes() {
-  return [
-    "17:00",
-    "18:00",
-    "19:00",
-    "20:00",
-    "21:00",
-    "22:00"
-  ];
+  const today = new Date();
+  return fetchAPI(today);
 }
 
 function updateTimes(state, action) {
-  return state.filter(time => time !== action);
+  return fetchAPI(action);
+}
+
+function submitForm(formData) {
+  if (formData) return submitAPI(formData);
+  return null;
 }
 
 export default function App() {
@@ -37,7 +38,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={ <LandingPage /> }/>
 
-          <Route path="/booking" element={<BookingPage availableTimes={availableTimes} dispatch={dispatch}/> } />
+          <Route path="/booking" element={<BookingPage availableTimes={availableTimes} dispatch={dispatch} submitForm={submitForm}/> } />
+          <Route path="/confirmed-booking" element={<ConfirmedBooking />} />
 
 
         </Routes>

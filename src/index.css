@@ -359,6 +359,14 @@ header .active-nav {
   gap: 20px
 }
 
+.h1-booking-form {
+  margin: 4rem 0;
+}
+
+.booking-success {
+  margin-top: 4rem;
+}
+
 @media (max-width: 810px) {
   header {
     height: 130px;

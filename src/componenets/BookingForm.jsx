@@ -1,48 +1,52 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 
-export default function BookingForm({ availableTimes, dispatch }) {
+export default function BookingForm({ availableTimes, dispatch, submitForm }) {
 
-
+  const navigate = useNavigate()
+  const today = new Date().toISOString().split("T")[0];
 
   const [ time, setTime ] = useState(availableTimes[0]);
   const [ numOfGuests, setNumOfGuests ] = useState("1")
   const [ occasion, setOccasion ] = useState("");
-  const [ date, setDate ] = useState("")
-  const [ reservation, setReservation ] = useState(null);
+  const [ date, setDate ] = useState(today)
+  // const [ reservation, setReservation ] = useState(null);
 
   function handleSubmit(e) {
     e.preventDefault();
-    setReservation({
+    const reservation = {
       time,
       numOfGuests,
       occasion,
       date
-    });
-    if (time === availableTimes[0]) {
-      setTime(availableTimes[1])
-    }else {
-      setTime(availableTimes[0])
     }
+    
 
-    dispatch(time)
 
-    setNumOfGuests("1");
-    setOccasion("");
-    setDate("")
+    if(submitForm(reservation)) navigate("/confirmed-booking");
   }
+
+  useEffect(() => {
+    const newDate = new Date(date);
+    dispatch(newDate);
+  }, [date] )
+
+
+
 
   return (
     <>
       <div className="content-wrapper-booking">
         <div className="page">
+          <h1 className="h1-booking-form">Book Now</h1>
           <form className="booking-form" aria-label="Booking form">
-            <label htmlFor="res-date" >Choose date</label>
+            <label htmlFor="res-date">Choose date</label>
               <input type="date" id="res-date" value={date} onChange={(e) => {
                 setDate(e.target.value)}}
               />
-              <label htmlFor="res-time" a>Choose time</label>
+              <label htmlFor="res-time">Choose time</label>
               <select id="res-time" value={time} onChange={(e) => setTime(e.target.value)}>
-                  {availableTimes.map((a) => <option key={a} value={a}>{a}</option>)}
+                  {availableTimes.map((time) => <option key={time} value={time}>{time}</option>)}
 
               </select>
               <label htmlFor="guests">Number of guests</label>
@@ -56,7 +60,6 @@ export default function BookingForm({ availableTimes, dispatch }) {
                   <option>Anniversary</option>
               </select>
               <input type="submit" value="Make Your reservation"  aria-label="Make Your reservation submit " disabled={!date} onClick={handleSubmit}></input>
-              {reservation && <p>{reservation.date} {reservation.time}</p> }
           </form>
         </div>
       </div>
